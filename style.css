@@ -1,0 +1,145 @@
+/* ===== Base ===== */
+:root{
+  --primary:#3498db;
+  --ink:#2c3e50;
+  --muted:#6b7a90;
+  --bg:#f5f6fa;
+  --white:#fff;
+  --success:#2ecc71;
+  --shadow:0 8px 24px rgba(0,0,0,.08);
+  --radius:12px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+}
+
+/* ===== Header ===== */
+.main-header{
+  background:var(--white);
+  box-shadow:0 2px 10px rgba(0,0,0,.06);
+  padding:20px 16px;
+  text-align:center;
+}
+.logo{height:48px; display:block; margin:0 auto 8px auto}
+.main-header h1{margin:0; font-size:24px; letter-spacing:.2px}
+
+/* ===== Layout ===== */
+.page{ padding:24px 12px 48px; }
+.container{
+  max-width:920px;
+  margin:0 auto;
+  background:var(--white);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:28px;
+}
+.desc{
+  text-align:center;
+  color:var(--muted);
+  margin-top:0;
+  margin-bottom:20px;
+  line-height:1.5;
+}
+
+/* ===== Form / Quiz ===== */
+.user-info{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:12px;
+  margin-bottom:16px;
+}
+.user-info input{
+  padding:12px 14px;
+  border:1px solid #d9dee7;
+  border-radius:10px;
+  font-size:14px;
+  outline:none;
+}
+.user-info input:focus{border-color:var(--primary); box-shadow:0 0 0 3px rgba(52,152,219,.15)}
+
+.question{
+  border:1px solid #e8ecf3;
+  border-radius:10px;
+  padding:16px;
+  margin-bottom:14px;
+  background:#fff;
+}
+.question h3{
+  margin:0 0 10px 0;
+  font-size:16px;
+  line-height:1.4;
+}
+.option{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 0;
+  cursor:pointer;
+}
+.option input{margin:0}
+
+.actions{
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  margin-top:18px;
+}
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+  background:var(--primary);
+  color:#fff;
+}
+button.secondary{background:#c7cfdb; color:#1f2937}
+button:disabled{opacity:.7; cursor:not-allowed}
+
+/* ===== Result ===== */
+.result{
+  margin-top:24px;
+  background:#eef5ff;
+  border:1px solid #d7e7ff;
+  border-radius:10px;
+  padding:18px;
+}
+.result h2{
+  margin:0 0 6px 0;
+  font-size:20px;
+}
+.q-result{
+  background:#fff;
+  border:1px solid #e8ecf3;
+  border-radius:10px;
+  padding:12px;
+  margin:10px 0;
+}
+
+/* ===== Footer ===== */
+.footer{ text-align:center; color:#8b98ab; padding:16px; }
+
+/* ===== Responsive ===== */
+@media (max-width: 800px){
+  .user-info{grid-template-columns:1fr}
+}
+
+/* ===== Anti-copy (Interview only) ===== */
+.interview-protect,
+.interview-protect *{
+  user-select:none;
+  -webkit-user-select:none;
+  -ms-user-select:none;
+}
+.interview-protect input,
+.interview-protect button{
+  /* allow caret in inputs/buttons while still blocking selection of other text */
+  user-select:text;
+  -webkit-user-select:text;
+}
